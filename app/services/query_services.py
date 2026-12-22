@@ -63,9 +63,8 @@ User question:
 """
         try:
             raw_sql = self.llm.generate(prompt)
-        except Exception:
-            from app.llm.mock import MockLLM
-            raw_sql = MockLLM().generate(prompt)
+        except Exception as error:
+            raise RuntimeError(f"LLM SQL generation failed: {error}") from error
 
         cleaned_sql = self.clean_sql(raw_sql)
         if not cleaned_sql or cleaned_sql.strip().upper() == "INVALID" or "INVALID" in cleaned_sql.strip().upper():
@@ -91,7 +90,7 @@ User question:
             return f"The {clean_col} is {formatted_val}."
 
         prompt = f"""You are a helpful business intelligence assistant.
-Summarize the database results in 1-2 clear, conversational sentences answering the user's original question.
+Summarize the database results in 3-4 clear, conversational sentences answering the user's original question.
 
 User Question: {question}
 SQL Query: {sql}
@@ -104,7 +103,7 @@ Respond with a direct, professional natural language summary. Do not repeat the 
         try:
             answer = self.llm.generate(prompt).strip()
             # If LLM returned empty or too verbose, fallback
-            if answer and len(answer) < 300:
+            if answer and len(answer) < 500:
                 return answer
         except Exception:
             pass

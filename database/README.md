@@ -1,7 +1,7 @@
 # QueryX Database Documentation
 
 ## Database Overview
-- **Database Engine**: SQLite 3
+- **Database Engine**: SQLite3
 - **Database File**: `company.db`
 - **Schema Definition**: `schema.sql`
 - **Seed Data**: `seed.sql`
